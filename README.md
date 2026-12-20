@@ -116,38 +116,6 @@ Open [the local dashboard](http://127.0.0.1:8766/) or [check readiness](http://1
 To unlock monitoring, copy the key privately with `Set-Clipboard -Value $env:ROUTEMIND_KEY`. Paste it into the dashboard and clear the clipboard. Keep this shell open or store the key in a password manager. Run `docker compose down` in the same shell to stop the service. Compose binds only to the local computer.
 
 
-### Automatic releases
-
-Every push to the main branch triggers automated testing and Docker image validation through GitHub Actions. Render is configured to automatically deploy changes after successful checks.
-
-Render follows the same branch after GitHub checks pass. To roll back, revert the change on GitHub and push the revert. Run `python tools/manifest.py` after reviewing edits to app source files, and commit the updated manifest with the code. No second project folder is required.
-
-## Deploy on Render
-
-1. Push this directory as the **root** of a GitHub repository. Confirm that `Dockerfile` and `render.yaml` appear next to this README.
-2. Open [Render Blueprints](https://dashboard.render.com/blueprints), choose **New Blueprint Instance** and connect the repository. Review the service and plan before applying.
-3. Generate a new independent 64-character lowercase hexadecimal secret using the PowerShell command above. Set **ROUTEMIND_KEY** in Render's secret prompt. Never commit its value.
-4. Wait for the health check, open the assigned HTTPS address and run the demo. Verify that uploads work without a key and monitoring requires one. Replace the pending demo line at the top with both verified website links.
-
-The service reads Render's assigned port and hostname. To use a custom domain, set `PUBLIC_ORIGIN` to the exact HTTPS origin without a trailing slash. Use one canonical hostname. The blueprint requests the free plan. Check cold-start time and memory in the Render dashboard before relying on it. See [Render Docker services](https://render.com/docs/docker) and [Blueprint settings](https://render.com/docs/blueprint-spec).
-
-## Monitoring
-
-Choose **Monitoring** in the dashboard header. On Windows, run `.\Run.cmd copy-key` from the repository folder and paste the administrator key. The summary stays visible below Run details until you lock the page. Planning requests include demo and custom requests. Failed requests count internal errors. The detailed view lists invalid and rate-limited requests separately. Average time covers up to 100 recent successful plans. Counts reset when the server restarts.
-
-## API
-
-| Method and path | Access | Purpose |
-|---|---|---|
-| GET /health | Public | Readiness and busy status |
-| GET /example.json | Public | Saved synthetic input and result |
-| POST /v1/demo | Public | Run the built-in example with an empty request body |
-| POST /v1/optimize | Public | Plan a custom JSON request |
-| GET /v1/metrics | Bearer key | Aggregate timings, counters and fallback use |
-
-```powershell
-Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8766/v1/demo
-```
 
 Use **Download sample JSON** for a complete input. Send only its input fields. The [saved example](app/dashboard/example.json) wraps the input and result together.
 
