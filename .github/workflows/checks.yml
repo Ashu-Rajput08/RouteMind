@@ -38,21 +38,3 @@ jobs:
           python -c 'import json; print(json.dumps(json.load(open("app/dashboard/example.json"))["input"]))' | curl -fsS -H "Content-Type: application/json" --data-binary @- http://127.0.0.1:8765/v1/optimize | python -c 'import sys,json; assert json.load(sys.stdin)["valid"]'
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8765/v1/metrics)" = 401
           docker stop planner
-  publish-space:
-    needs: verify
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.HF_SPACE_ID != ''
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    concurrency:
-      group: routemind-huggingface
-      cancel-in-progress: false
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - run: python -m pip install huggingface_hub==1.18.0
-      - name: Sync verified files to Hugging Face
-        env:
-          HF_SPACE_ID: ${{ vars.HF_SPACE_ID }}
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
-        run: python tools/space.py --publish
