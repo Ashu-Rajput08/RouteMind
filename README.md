@@ -1,13 +1,6 @@
----
-title: RouteMind
-emoji: 🚚
-colorFrom: green
-colorTo: blue
-sdk: docker
-app_port: 8765
----
-
 # RouteMind
+
+# Deployed - https://routemind-q3tw.onrender.com
 
 **A parcel route planner that combines reinforcement learning with combinatorial optimization.**
 
