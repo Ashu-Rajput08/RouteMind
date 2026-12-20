@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: routemind
+    runtime: docker
+    plan: free
+    branch: main
+    autoDeployTrigger: checksPass
+    healthCheckPath: /health
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: ROUTEMIND_KEY
+        sync: false
