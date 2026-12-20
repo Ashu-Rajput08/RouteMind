@@ -6,7 +6,7 @@
 
 [Run locally](#run-with-docker) · [Architecture](#architecture) · [API](#api) · [Tests](#tests-and-training)
 
-**Hosted demo** — Deployment pending. The public demo runs a fixed synthetic example. Anyone can upload and optimize compatible JSON files. Only monitoring requires an administrator key.
+Anyone can upload and optimize compatible JSON files. Only monitoring requires an administrator key.
 
 ![RouteMind showing seven color-coded van routes and the initial and improved distances](docs/dashboard.png)
 
@@ -118,7 +118,7 @@ To unlock monitoring, copy the key privately with `Set-Clipboard -Value $env:ROU
 
 ### Automatic releases
 
-Pushes and pull requests run privacy checks, deployment checks, a Docker build, the synthetic test suite and API smoke checks. A passing run on `main` syncs the approved runtime, README and screenshots to the Space. If `HF_SPACE_ID` is missing, the Space job is skipped. The workflow never sends your Git history, secrets, training runs or user data. A successful upload starts a separate Space build. Check the host logs for readiness.
+Every push to the main branch triggers automated testing and Docker image validation through GitHub Actions. Render is configured to automatically deploy changes after successful checks.
 
 Render follows the same branch after GitHub checks pass. To roll back, revert the change on GitHub and push the revert. Run `python tools/manifest.py` after reviewing edits to app source files, and commit the updated manifest with the code. No second project folder is required.
 
