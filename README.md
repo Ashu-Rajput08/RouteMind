@@ -4,7 +4,7 @@
 
 **A parcel route planner that combines reinforcement learning with combinatorial optimization.**
 
-[Run locally](#run-with-docker) · [Deploy on Hugging Face](#deploy-on-hugging-face) · [Deploy on Render](#deploy-on-render) · [Architecture](#architecture) · [API](#api) · [Tests](#tests-and-training)
+[Run locally](#run-with-docker) · [Architecture](#architecture) · [API](#api) · [Tests](#tests-and-training)
 
 **Hosted demo** — Deployment pending. The public demo runs a fixed synthetic example. Anyone can upload and optimize compatible JSON files. Only monitoring requires an administrator key.
 
