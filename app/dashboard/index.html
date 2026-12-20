@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RouteMind · Route planner</title>
+<link rel="stylesheet" href="/planner.css">
+<script src="/planner.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#087768"/><path d="M9 25V12a4 4 0 0 1 8 0v12a4 4 0 0 0 8 0V11" fill="none" stroke="white" stroke-width="2.6"/><circle cx="9" cy="25" r="3" fill="#bef588"/><circle cx="25" cy="11" r="3" fill="#bef588"/></svg>RouteMind</div>
+<div class="tools"><div class="status" id="status">Checking API</div>
+<button id="monitor" title="Administrator access only">Monitoring</button><button class="link" id="lock" hidden>Lock</button></div>
+</div></header>
+<main class="wrap">
+<section class="title">
+<div><h1>Route planner</h1><div class="source"><span id="source">Loading example…</span><button class="link" id="reset" hidden>Reset example</button></div></div>
+<nav>
+<button id="upload"><span data-icon="upload"></span>Import JSON</button>
+<button id="run" class="primary" disabled><span data-icon="play"></span><span id="runLabel">Optimize routes</span></button>
+<input type="file" id="file" accept=".json,application/json" hidden>
+</nav>
+</section>
+<div id="notice" role="status" hidden></div>
+<section id="results" hidden>
+<div id="metrics"></div>
+<div class="workspace">
+<section class="card mapCard">
+<div class="panelTop"><h2>Route map</h2>
+<div class="seg" role="group" aria-label="Route view">
+<button data-view="initial">Initial</button><button data-view="optimized">Optimized</button><button data-view="compare">Compare</button>
+</div></div>
+<div id="mapArea">
+<div id="maps"></div>
+<div class="zoom"><button aria-label="Zoom in" id="plus">+</button><button aria-label="Zoom out" id="minus">−</button><button aria-label="Reset zoom" id="fit" data-icon="fit"></button></div>
+<div id="tip" hidden></div>
+</div>
+<div class="foot"><span><i class="depot"></i>Depot</span><span><i class="stop"></i>Customer</span><span id="scale">Planar coordinates</span></div>
+</section>
+<section class="card fleet">
+<div class="panelTop"><h2>Van routes <small id="count"></small></h2><button class="link" id="all">Show all</button></div>
+<div id="fleetBody"></div>
+<div class="fleetFoot"><button id="schedule"><span data-icon="list"></span>View stop schedule</button></div>
+</section>
+</div>
+<div class="card detail">
+<div><h2>Run details</h2><span id="model"></span></div>
+<div id="details"></div>
+<button id="export"><span data-icon="download"></span>Export plan</button>
+</div>
+</section>
+<section id="summary" class="card" hidden aria-label="Administrator monitoring">
+<div class="panelTop"><h2>Service monitoring</h2><button id="refreshSummary">Refresh</button></div>
+<dl id="summaryValues"></dl></section>
+<footer><span>Public planning · No plan history stored by this app</span><button class="link" id="sample">Download sample JSON</button></footer>
+</main>
+<dialog id="sheet"><div class="panelTop"><h2>Stop schedule</h2><button class="close" id="close" aria-label="Close">×</button></div>
+<div class="pickers"><select id="phase" aria-label="Plan"><option value="optimized">Optimized</option><option value="initial">Initial</option></select><select id="vehicle" aria-label="Van"></select></div>
+<div id="scheduleSummary"></div><div class="scroll"><table><thead><tr><th>Stop</th><th>Customer</th><th>Arrival</th><th>Start</th><th>Leave</th><th>Demand</th></tr></thead><tbody id="visits"></tbody></table></div>
+</dialog>
+<dialog id="import"><div class="panelTop"><h2>Import delivery data</h2><button class="close" id="cancel" aria-label="Close">×</button></div>
+<div class="intro"><p>Choose a JSON file with 50–200 customers. Use planar coordinates and integer times. Maximum size 64 KiB.</p><p>No key required. Select <b>Optimize routes</b> to send this file to the planner server. Use synthetic or anonymized data.</p>
+<button id="template" class="link">Download sample JSON</button><button id="browse" class="primary">Choose file</button></div>
+</dialog>
+<dialog id="access">
+<div class="panelTop"><h2>Admin monitoring</h2><button class="close" id="cancelAccess" aria-label="Close">×</button></div>
+<form class="intro" id="unlock">
+<p>The administrator key shows service-wide request counts, average planning time, failed requests, fallback use and API uptime.</p>
+<p>Anyone can upload and optimize routes without a key.</p>
+<label>Access key<input type="password" id="key" autocomplete="off" maxlength="64" required></label>
+<p id="keyError" role="alert"></p>
+<button class="primary">Show monitoring</button>
+</form></dialog>
+<dialog id="stats"><div class="panelTop"><h2>Service monitoring</h2><button class="close" id="closeStats" aria-label="Close">×</button></div>
+<div class="intro"><p id="uptime"></p><dl id="counts"></dl>
+<p>Counts reset on restart. Pipeline times cover the latest 100 successful plans at most. No customer details are stored.</p>
+<button id="refresh">Refresh metrics</button></div></dialog>
+</body></html>
