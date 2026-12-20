@@ -86,7 +86,7 @@ flowchart TD
 | Server | Python 3.13.11, aiohttp, one planning worker |
 | Learning | Gymnasium, PyTorch CPU, Stable-Baselines3, SB3 Contrib MaskablePPO |
 | Optimization | NumPy, OR-Tools CP-SAT, large neighbourhood search |
-| Delivery | Docker, Compose, Render Blueprint, Hugging Face Spaces, GitHub Actions |
+| Delivery | Docker, Compose, Render Blueprint, GitHub Actions |
 
 ## Run with Docker
 
@@ -115,15 +115,6 @@ Open [the local dashboard](http://127.0.0.1:8766/) or [check readiness](http://1
 
 To unlock monitoring, copy the key privately with `Set-Clipboard -Value $env:ROUTEMIND_KEY`. Paste it into the dashboard and clear the clipboard. Keep this shell open or store the key in a password manager. Run `docker compose down` in the same shell to stop the service. Compose binds only to the local computer.
 
-## Deploy on Hugging Face
-
-Use this repository for all platforms. Push its contents to the root of your GitHub repository on `main`. Keep the YAML header at the top of this README.
-
-1. [Create a public Docker Space](https://huggingface.co/new-space) with the blank template and CPU Basic. Use a dedicated Space for RouteMind.
-2. In Space settings add a **secret** called `ROUTEMIND_KEY`. Generate it privately with `python -c "import secrets; print(secrets.token_hex(32))"`. Save it in a password manager. Use a different value on Render.
-3. [Create a fine-grained Hugging Face token](https://huggingface.co/settings/tokens) with write access only to that Space.
-4. In GitHub open **Settings → Secrets and variables → Actions**. Under **Secrets**, add `HF_TOKEN` with the write token. Under **Variables**, add `HF_SPACE_ID` with the exact owner and Space name, for example `your-name/RouteMind`. The planner key belongs only on the host.
-5. If the first push already happened, open **Actions → RouteMind checks → Run workflow** on `main`. Once the Space is running, test the public sample and a custom upload without a key. Copy its direct website link from Space settings.
 
 ### Automatic releases
 
