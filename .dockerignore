@@ -1,0 +1,12 @@
+**
+!Dockerfile
+!app/
+!app/*.py
+!app/requirements.lock
+!app/adaptive_9802.zip
+!app/release.json
+!app/dashboard/
+!app/dashboard/*.html
+!app/dashboard/*.css
+!app/dashboard/*.js
+!app/dashboard/example.json

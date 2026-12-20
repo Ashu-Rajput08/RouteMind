@@ -1,0 +1,10 @@
+services:
+  planner:
+    build: .
+    image: routemind:local
+    ports:
+      - "127.0.0.1:8766:8766"
+    environment:
+      ROUTEMIND_KEY: ${ROUTEMIND_KEY:?Generate the key first}
+      PORT: "8766"
+    restart: unless-stopped
