@@ -102,6 +102,7 @@ flowchart TD
 The launcher stores a separate local key in `%LOCALAPPDATA%\RouteMind\standalone.key`. Keep it private. Clear the clipboard after pasting. The launcher and manual instructions below use the same port, so choose one method at a time.
 
 ### Manual alternative
+---
 
 From the repository root in PowerShell, start Docker Desktop in Linux container mode. Generate a separate secret for this instance. The following commands require Python on the host only to create the key.
 
